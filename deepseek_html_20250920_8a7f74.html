@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmConnect - Language Selection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        :root {
+            --phone-w: 360px;
+            --phone-h: 740px;
+            --pill-bg: rgba(255, 255, 255, 0.85);
+            --muted: #556;
+            --accent: #552f7b;
+            --button-bg: rgb(255, 248, 248);
+        }
+        
+        /* Phone Container */
+        .phone-container {
+            width: var(--phone-w);
+            height: var(--phone-h);
+            border-radius: 28px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Page Styles */
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 32px 24px;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        /* First Page (Splash) */
+        #splash-page {
+            background-image: url('https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZmFybXxlbnwwfHwwfHx8MA%3D%3D');
+            z-index: 10;
+        }
+        
+        .brand {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .logo {
+            width: 72px;
+            height: 48px;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, #5fb34f, #332f7b);
+            clip-path: polygon(0 100%, 25% 50%, 50% 70%, 75% 30%, 100% 100%);
+            border-radius: 6px;
+            box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.06);
+        }
+        
+        h1 {
+            font-size: 20px;
+            margin: 0 0 6px;
+            color: var(--accent);
+        }
+        
+        .tag {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        
+        .hills {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 70px;
+            height: 44%;
+            background:
+                radial-gradient(ellipse at right bottom, rgba(255, 255, 255, 0.06) 0 18%, transparent 18%),
+                linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.02) 100%);
+            clip-path: polygon(0 40%, 10% 35%, 24% 45%, 40% 35%, 60% 46%, 80% 38%, 100% 48%, 100% 100%, 0 100%);
+            opacity: 0.95;
+            pointer-events: none;
+        }
+        
+        .langs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 12px;
+            z-index: 3;
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            padding: 0 20px;
+        }
+        
+        .pill {
+            background: var(--pill-bg);
+            border-radius: 18px;
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #222;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .pill:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bottom-space {
+            height: 28px;
+        }
+        
+        /* Second Page (Login Choice) */
+        #login-page {
+            background-image: url('https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZmFybXxlbnwwfHwwfHx8MA%3D%3D');
+            transform: translateX(100%);
+            opacity: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 80px;
+        }
+        
+        #login-page.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .card-btn {
+            width: 88%;
+            background: var(--button-bg);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            margin: 18px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .or {
+            margin: 6px 0;
+            color: #525252;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .decor {
+            margin-top: auto;
+            width: 120%;
+            height: 36%;
+            transform: translateX(-10%);
+            background:
+                radial-gradient(closest-side, rgba(0, 0, 0, 0.02), transparent 60%),
+                linear-gradient(180deg, rgba(47, 123, 58, 0.05), rgba(0, 0, 0, 0.03));
+            border-top-left-radius: 40% 70%;
+            border-top-right-radius: 40% 70%;
+            pointer-events: none;
+        }
+        
+        h2 {
+            margin: 0;
+            color: #2f7b3a;
+            font-size: 18px;
+            font-weight: 700;
+            padding-top: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 18px;
+            z-index: 20;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 420px) {
+            .phone-container {
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            :root {
+                --phone-w: 100vw;
+                --phone-h: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <!-- First Page (Splash Screen) -->
+        <div class="page" id="splash-page">
+            <div class="brand">
+                <div class="logo" aria-hidden="true"></div>
+                <h1>FarmConnect</h1>
+                <p class="tag">Planting the seeds for a better tomorrow.</p>
+            </div>
+            
+            <div style="flex: 1"></div>
+            
+            <div class="hills" aria-hidden="true"></div>
+            
+            <div class="langs">
+                <div class="pill" data-lang="english">English</div>
+                <div class="pill" data-lang="hindi">हिन्दी</div>
+                <div class="pill" data-lang="bengali">বাংলা</div>
+                <div class="pill" data-lang="marathi">मराठी</div>
+            </div>
+            
+            <div class="bottom-space"></div>
+        </div>
+        
+        <!-- Second Page (Login Choice) -->
+        <div class="page" id="login-page">
+            <button class="back-btn" id="back-btn">←</button>
+            
+            <h2 id="login-title">Login With Phone Number</h2>
+            
+            <div style="height: 24px"></div>
+            
+            <div class="card-btn" id="phone-login-btn">Login With Phone Number</div>
+            
+            <div class="or" id="or-text">OR</div>
+            
+            <div class="card-btn" id="alt-login-btn">Login Without Phone Number</div>
+            
+            <div class="spacer"></div>
+            
+            <div class="decor" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get elements
+            const splashPage = document.getElementById('splash-page');
+            const loginPage = document.getElementById('login-page');
+            const backBtn = document.getElementById('back-btn');
+            const loginTitle = document.getElementById('login-title');
+            const phoneLoginBtn = document.getElementById('phone-login-btn');
+            const altLoginBtn = document.getElementById('alt-login-btn');
+            const orText = document.getElementById('or-text');
+            const languagePills = document.querySelectorAll('.pill');
+            
+            // Language translations
+            const translations = {
+                english: {
+                    title: "Login With Phone Number",
+                    phoneBtn: "Login With Phone Number",
+                    or: "OR",
+                    altBtn: "Login Without Phone Number"
+                },
+                hindi: {
+                    title: "फोन नंबर से लॉगिन करें",
+                    phoneBtn: "फोन नंबर से लॉगिन करें",
+                    or: "या",
+                    altBtn: "बिना फोन नंबर के लॉगिन करें"
+                },
+                bengali: {
+                    title: "ফোন নম্বর দিয়ে লগইন করুন",
+                    phoneBtn: "ফোন নম্বর দিয়ে লগইন করুন",
+                    or: "বা",
+                    altBtn: "ফোন নম্বর ছাড়াই লগইন করুন"
+                },
+                marathi: {
+                    title: "फोन नंबरसह लॉगिन करा",
+                    phoneBtn: "फोन नंबरसह लॉगिन करा",
+                    or: "किंवा",
+                    altBtn: "फोन नंबरशिवाय लॉगिन करा"
+                }
+            };
+            
+            // Add click event to each language pill
+            languagePills.forEach(pill => {
+                pill.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    const translation = translations[lang];
+                    
+                    // Update login page content based on selected language
+                    loginTitle.textContent = translation.title;
+                    phoneLoginBtn.textContent = translation.phoneBtn;
+                    orText.textContent = translation.or;
+                    altLoginBtn.textContent = translation.altBtn;
+                    
+                    // Hide splash page and show login page
+                    splashPage.style.transform = 'translateX(-100%)';
+                    splashPage.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        loginPage.classList.add('active');
+                    }, 300);
+                });
+            });
+            
+            // Back button functionality
+            backBtn.addEventListener('click', function() {
+                loginPage.classList.remove('active');
+                
+                setTimeout(() => {
+                    splashPage.style.transform = 'translateX(0)';
+                    splashPage.style.opacity = '1';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
